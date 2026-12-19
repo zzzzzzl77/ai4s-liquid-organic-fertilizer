@@ -1,0 +1,6 @@
+scope,statistic,df,p,p_holm,eta_squared_h
+maize,2.38,5,0.794449,1,0
+wheat,2.51,5,0.774988,1,0
+barley,5.54,5,0.35358,1,0.03
+grass,1.28,5,0.936976,1,0
+overall_33_months,3.5,5,0.623388,1,0
