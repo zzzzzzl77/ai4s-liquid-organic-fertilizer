@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="复现 Efosa et al. (2023) 液体有机肥与生物炭田间试验，交互分析 33 个月 N₂O、CH₄ 与土壤驱动因素。">
+  <meta name="theme-color" content="#17324a">
+  <title>液体有机肥的温室气体账单｜AI4S 可复现研究</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317324a'/%3E%3Cpath d='M12 39c9-18 28-22 42-14-5 18-21 27-42 14Z' fill='%232D8B78'/%3E%3Cpath d='M18 42c10-8 19-12 29-14' fill='none' stroke='%23F7F3EA' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>AgriGHG · 液体有机肥</span>
+    </a>
+    <div class="nav-links">
+      <a href="#rotation">轮作节律</a>
+      <a href="#loads">相对负荷</a>
+      <a href="#biochar">生物炭与 CH₄</a>
+      <a href="#drivers">环境驱动</a>
+      <a href="#workflow">工作流</a>
+      <a id="repo-link" class="nav-cta" href="https://github.com/zzzzzzl77/ai4s-liquid-organic-fertilizer" target="_blank" rel="noreferrer">GitHub 仓库</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">FIELD EXPERIMENT · 33 MONTHS · 4 CROPS</p>
+        <h1>一车液体有机肥，<br><em>会排出多少温室气体？</em></h1>
+        <p class="hero-lead">
+          从 Efosa 等（2023）公开的瑞士有机农田试验出发，用自建 SKILL 重建 N₂O 与 CH₄ 通量、
+          作物阶段贡献、生物炭配对效应和土壤驱动关系。结论不只看“显著”，更看尺度、效应量和不确定性。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#rotation">查看交互分析</a>
+          <a class="button ghost" href="#workflow">复现与数据审计</a>
+        </div>
+        <div class="provenance-strip" aria-label="试验概况">
+          <span><strong>2,784</strong> 条通量观测</span>
+          <span><strong>6</strong> 个处理</span>
+          <span><strong>4</strong> 个作物阶段</span>
+          <span><strong>96</strong> 条地块时序</span>
+        </div>
+      </div>
+      <aside class="hero-visual" aria-label="核心发现">
+        <div class="orbit orbit-a" aria-hidden="true"></div>
+        <div class="orbit orbit-b" aria-hidden="true"></div>
+        <div class="visual-card">
+          <span class="card-kicker">CORE FINDING</span>
+          <p id="headline" class="headline">正在载入可复现结果…</p>
+          <ul id="finding-list" class="finding-list" aria-live="polite"></ul>
+        </div>
+      </aside>
+    </header>
+
+    <section class="stat-band" aria-label="关键指标">
+      <article>
+        <span class="stat-label">玉米阶段 N₂O 贡献</span>
+        <strong id="kpi-maize">—</strong>
+        <small id="kpi-maize-note">24 个地块平均份额</small>
+      </article>
+      <article>
+        <span class="stat-label">生物炭配对变化</span>
+        <strong id="kpi-biochar">—</strong>
+        <small id="kpi-biochar-note">SLA+ 相对 SLA</small>
+      </article>
+      <article>
+        <span class="stat-label">SLA+ 早期 CH₄ 峰值</span>
+        <strong id="kpi-ch4">—</strong>
+        <small id="kpi-ch4-note">玉米前 30 天单次最大</small>
+      </article>
+      <article>
+        <span class="stat-label">环境固定效应模型</span>
+        <strong id="kpi-r2">—</strong>
+        <small id="kpi-r2-note">四个土壤预测变量</small>
+      </article>
+    </section>
+
+    <section class="section intro-section" id="question">
+      <div class="section-heading">
+        <p class="eyebrow">01 / RESEARCH DESIGN</p>
+        <h2>把“哪种肥料更环保”拆成四个可检验问题</h2>
+        <p>公开表直接支持通量、作物阶段、相对负荷与土壤关联；它不包含产量，因此本报告不计算产量尺度排放。</p>
+      </div>
+      <div class="question-grid">
+        <article class="question-card">
+          <span class="question-index">Q1</span>
+          <h3>N₂O 在轮作周期中何时出现？</h3>
+          <p>按 96 条“处理 × 重复 × 作物”时间序列做梯形积分，并比较四个作物阶段的贡献份额。</p>
+        </article>
+        <article class="question-card">
+          <span class="question-index">Q2</span>
+          <h3>液体有机肥是否比矿质肥更高排放？</h3>
+          <p>以未施肥对照 33 个月总量 = 100 构建尺度无关相对负荷指数，比较 6 个处理。</p>
+        </article>
+        <article class="question-card">
+          <span class="question-index">Q3</span>
+          <h3>生物炭能否减少 N₂O，还是带来 CH₄ 脉冲？</h3>
+          <p>在同一重复区组内配对 SLA+ 与 SLA；同时审视玉米前 30 天的正向 CH₄ 脉冲。</p>
+        </article>
+        <article class="question-card">
+          <span class="question-index">Q4</span>
+          <h3>土壤条件如何与通量共同变化？</h3>
+          <p>先看未调整 Spearman 相关，再用固定效应模型观察温度、NO₃⁻、NH₄⁺ 和 WFPS 的条件关联。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section feature-section" id="rotation">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">02 / ROTATION RHYTHM</p>
+          <h2>N₂O 高峰集中在玉米阶段</h2>
+          <p>每条曲线为所选处理在同一采样日的均值；可切换作物与处理，悬停查看日期、样本量和 SEM。</p>
+        </div>
+        <p class="section-note" id="rotation-note"></p>
+      </div>
+      <div class="analysis-layout">
+        <article class="chart-card">
+          <div class="chart-toolbar">
+            <div id="ts-treatment" class="check-group" aria-label="筛选处理"></div>
+            <div class="control-row">
+              <label>作物阶段
+                <select id="ts-crop">
+                  <option value="maize">青贮玉米</option>
+                  <option value="wheat">冬小麦</option>
+                  <option value="barley">冬大麦</option>
+                  <option value="grass">牧草</option>
+                </select>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="ts-ci" checked>
+                <span>均值 ± SEM</span>
+              </label>
+            </div>
+          </div>
+          <div id="timeseries-chart" class="chart-host" aria-live="polite"></div>
+          <div class="chart-caption">
+            <span>数据点按采样日期聚合，范围为该作物最早至最晚观测日</span>
+            <span>纵轴为公开表通量值，不作绝对尺度伪装</span>
+          </div>
+        </article>
+        <aside class="insight-panel">
+          <div class="mini-metric">
+            <span>玉米贡献份额</span>
+            <strong id="maize-share">—</strong>
+            <p id="maize-share-note">—</p>
+          </div>
+          <div class="mini-metric">
+            <span>作物阶段 Friedman 检验</span>
+            <strong id="friedman-q">—</strong>
+            <p id="friedman-note">—</p>
+          </div>
+          <div class="table-block">
+            <h3>四阶段贡献份额</h3>
+            <div id="crop-share-table" class="table-wrap compact"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section tinted-section" id="loads">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">03 / RELATIVE N₂O LOAD</p>
+          <h2>沼液不是天然的高排放答案</h2>
+          <p>相对负荷指数消除了原始通量尺度疑点：未施肥对照的 33 个月平均总积分定义为 100。点表示 4 个重复区组，柱高为均值，误差线为 ±1 SD。</p>
+        </div>
+        <p class="section-note">累计比较采用尺度无关指数；论文绝对 kg N₂O-N 数据只作外部对照</p>
+      </div>
+      <article class="chart-card wide-card">
+        <div class="chart-toolbar">
+          <div id="load-crop" class="check-group" aria-label="筛选作物"></div>
+        </div>
+        <div id="load-chart" class="chart-host" aria-live="polite"></div>
+        <div class="chart-caption"><span>悬停柱或重复点查看均值、SD、95% CI 与原始序号</span></div>
+      </article>
+      <div class="repro-grid load-tables">
+        <article class="paper-card">
+          <p class="eyebrow">TREATMENT SUMMARY</p>
+          <h3>33 个月相对负荷指数</h3>
+          <div id="overall-load-table" class="table-wrap"></div>
+        </article>
+        <article class="paper-card">
+          <p class="eyebrow">PAPER BENCHMARK</p>
+          <h3>与论文 Table 3 的外部核对</h3>
+          <div id="benchmark-table" class="table-wrap"></div>
+          <p class="method-callout">两套数据的相对排序方向接近；因尺度审计与模型差异，不把本表当作论文绝对值的逐位复刻。</p>
+        </article>
+      </div>
+      <details class="data-details">
+        <summary>查看处理差异 Kruskal–Wallis 检验</summary>
+        <div id="treatment-test-table" class="table-wrap"></div>
+      </details>
+    </section>
+
+    <section class="section feature-section" id="biochar">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">04 / BIOCHAR TRADE-OFF</p>
+          <h2>没有 N₂O 减排证据，却出现短时 CH₄ 脉冲</h2>
+          <p>左图为 SLA+ 相对 SLA 的配对 N₂O 变化；右图切换作物，查看正 CH₄ 脉冲在不同处理中的分布。</p>
+        </div>
+        <p class="section-note">生物炭施用量约 2 t ha⁻¹ year⁻¹；CH₄ 发布表不含负值，仅分析正向脉冲</p>
+      </div>
+      <div class="duo-charts">
+        <article class="chart-card">
+          <div class="chart-toolbar">
+            <strong>SLA+ 相对 SLA：N₂O 配对变化</strong>
+          </div>
+          <div id="biochar-chart" class="chart-host" aria-live="polite"></div>
+          <div class="chart-caption"><span>误差线由配对 t 的 95% CI 换算为百分比；Holm 校正覆盖 5 个范围</span></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-toolbar">
+            <strong>正向 CH₄ 脉冲</strong>
+            <div class="control-row">
+              <label>作物
+                <select id="ch4-crop">
+                  <option value="maize">青贮玉米</option>
+                  <option value="wheat">冬小麦</option>
+                  <option value="barley">冬大麦</option>
+                  <option value="grass">牧草</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="methane-chart" class="chart-host" aria-live="polite"></div>
+          <div class="chart-caption"><span>纵轴使用平方根坐标以同时显示零通量与小峰值；悬停查看原始值</span></div>
+        </article>
+      </div>
+      <div class="repro-grid">
+        <article class="paper-card">
+          <p class="eyebrow">PAIRED N₂O TESTS</p>
+          <h3>生物炭配对统计</h3>
+          <div id="biochar-table" class="table-wrap"></div>
+        </article>
+        <article class="paper-card">
+          <p class="eyebrow">CH₄ PULSES</p>
+          <h3>全试验最高单次 CH₄ 观测</h3>
+          <div id="pulse-table" class="table-wrap"></div>
+          <p class="method-callout" id="methane-callout">—</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tinted-section" id="drivers">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">05 / SOIL DRIVERS</p>
+          <h2>NO₃⁻、温度、水分与 N₂O 的条件关联</h2>
+          <p>切换横轴变量，散点按作物着色。未调整 Spearman 相关与固定效应 OLS 回答的问题不同，页面同时保留两者。</p>
+        </div>
+        <p class="section-note">固定效应模型响应为 log(N₂O + 0.01)；未包含随机区组与时间自相关</p>
+      </div>
+      <div class="analysis-layout">
+        <article class="chart-card">
+          <div class="chart-toolbar">
+            <div class="control-row">
+              <label>土壤变量
+                <select id="driver-variable">
+                  <option value="nitrate">NO₃⁻</option>
+                  <option value="ammonium">NH₄⁺</option>
+                  <option value="wfps">WFPS</option>
+                  <option value="soil_temp">土壤温度</option>
+                  <option value="ph">pH</option>
+                  <option value="poxc">POXC</option>
+                </select>
+              </label>
+              <label>纵轴
+                <select id="driver-scale">
+                  <option value="log">log₁₀(N₂O + 0.01)</option>
+                  <option value="sqrt">√N₂O</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="driver-chart" class="chart-host" aria-live="polite"></div>
+          <div class="chart-caption"><span>精确匹配 Date × Treatment × Replicate；土壤温度按 Date 匹配</span></div>
+        </article>
+        <aside class="insight-panel">
+          <div class="mini-metric">
+            <span>总体模型解释率</span>
+            <strong id="model-r2">—</strong>
+            <p id="model-r2-note">—</p>
+          </div>
+          <div class="table-block">
+            <h3>总体固定效应系数</h3>
+            <div id="model-table" class="table-wrap compact"></div>
+          </div>
+          <p class="method-callout">逐变量 Spearman 相关表见下方；它不控制作物、季节或处理组成。</p>
+        </aside>
+      </div>
+      <details class="data-details">
+        <summary>查看全部 Spearman 相关与分作物固定效应模型</summary>
+        <div id="correlation-table" class="table-wrap"></div>
+        <div id="all-models-table" class="table-wrap"></div>
+      </details>
+    </section>
+
+    <section class="section workflow-section" id="workflow">
+      <div class="section-heading">
+        <p class="eyebrow">06 / REPRODUCIBLE WORKFLOW</p>
+        <h2>从 6 张原始表，到可审计的处理结论</h2>
+        <p>自定义 SKILL 固定输入契约、清洗规则、周期积分、统计模型、绘图规范与解释边界；每次运行都写入哈希和阶段记录。</p>
+      </div>
+      <div class="workflow-grid">
+        <ol class="workflow-steps">
+          <li><span>01</span><div><h3>读取 SKILL</h3><p>校验技能名称、输入契约与质量门槛，并记录 SKILL.md 的 SHA-256。</p></div></li>
+          <li><span>02</span><div><h3>接入与清洗</h3><p>核对 6 表行数和主键；清洗 8 条水分哨兵值与 5 条 WFPS &gt; 100% 记录。</p></div></li>
+          <li><span>03</span><div><h3>积分与推断</h3><p>96 条时序梯形积分、Friedman、Kruskal–Wallis、配对 t、Spearman 与固定效应 OLS。</p></div></li>
+          <li><span>04</span><div><h3>产物与发布</h3><p>重建 CSV、JSON、SVG 和本地静态交互网页；GitHub Pages 无第三方运行时依赖。</p></div></li>
+        </ol>
+        <aside class="run-card">
+          <div class="run-card-head">
+            <span class="status-dot"></span>
+            <strong>工作流运行成功</strong>
+            <span id="run-time">—</span>
+          </div>
+          <pre><code>node scripts/run_workflow.mjs
+node scripts/verify_outputs.mjs
+node scripts/preview.mjs</code></pre>
+          <dl>
+            <div><dt>工作流</dt><dd id="run-workflow">—</dd></div>
+            <div><dt>运行环境</dt><dd id="run-runtime">—</dd></div>
+            <div><dt>技能哈希</dt><dd id="run-skill-hash">—</dd></div>
+            <div><dt>输出文件</dt><dd id="run-output-count">—</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="qc-grid" id="qc-grid" aria-label="质量检查结果"></div>
+
+      <div class="audit-card">
+        <div>
+          <p class="eyebrow">UNIT AUDIT / 数据审计</p>
+          <h3>为什么累计量用“相对负荷指数”？</h3>
+        </div>
+        <p id="unit-audit-text">—</p>
+      </div>
+
+      <div class="repro-grid">
+        <article class="paper-card">
+          <p class="eyebrow">PAPER ALIGNMENT</p>
+          <h3>与原始论文的对应关系</h3>
+          <ul class="alignment-list" id="alignment-list"></ul>
+        </article>
+        <article class="paper-card">
+          <p class="eyebrow">REPOSITORY MAP</p>
+          <h3>可审计的产物结构</h3>
+          <pre class="tree"><code>skills/agricultural-ghg-workflow/SKILL.md
+data/raw/ … 6 CSV + 6 README
+scripts/run_workflow.mjs
+scripts/lib.mjs
+analysis/results.json
+analysis/workflow_run.json
+analysis/tables/*.csv
+analysis/figures/*.svg
+docs/ …  ← GitHub Pages</code></pre>
+          <p class="method-callout">从 Zenodo 原始文件出发，数据清洗、积分、统计、图和网页均可由同一流水线重建。</p>
+        </article>
+      </div>
+
+      <div class="limitations">
+        <h3>解释边界</h3>
+        <ul id="limitations-list"></ul>
+      </div>
+
+      <div class="citation-grid">
+        <article>
+          <span>研究论文</span>
+          <p>Efosa N, Krause H-M, Hüppi R, Krauss M, Vaucher N, Zourek F, Mayer J, Six J, Bünemann EK (2023). <i>Emissions of nitrous oxide and methane after field application of liquid organic fertilizers and biochar.</i> Agriculture, Ecosystems &amp; Environment 356:108642.</p>
+          <a href="https://doi.org/10.1016/j.agee.2023.108642" target="_blank" rel="noreferrer">doi:10.1016/j.agee.2023.108642 ↗</a>
+        </article>
+        <article>
+          <span>开放数据</span>
+          <p>Efosa N et al. (2023). 6 份 CSV 与说明文件，CC-BY-4.0。数据覆盖 2018–2020 年，33 个月，4 个作物阶段与 6 个施肥处理。</p>
+          <a href="https://doi.org/10.5281/zenodo.7633755" target="_blank" rel="noreferrer">doi:10.5281/zenodo.7633755 ↗</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>AI4S 工作流与数据分析项目</strong>
+      <span>液体有机肥 · 多作物田间温室气体再分析</span>
+    </div>
+    <p>研究数据 CC-BY-4.0 · 分析代码 MIT · 无外部追踪或第三方请求</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">交互图表需要 JavaScript；所有离线 SVG 与统计表也保存在仓库的 analysis/ 目录。</div></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
