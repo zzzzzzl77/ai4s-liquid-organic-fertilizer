@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" role="img" aria-label="图 3｜添加生物炭对农业沼液 N₂O 的配对效应">
+  <defs><style>
+    .bg{fill:#F7F3EA}.title{font:700 25px Georgia,serif;fill:#18324A}.subtitle{font:14px "Segoe UI",sans-serif;fill:#5C6971}
+    .axis{stroke:#8C989E;stroke-width:1.2}.grid{stroke:#DFE4DF;stroke-width:1}.tick{font:12px "Segoe UI",sans-serif;fill:#627078}
+    .label{font:700 13px "Segoe UI",sans-serif;fill:#18324A}.small{font:12px "Segoe UI",sans-serif;fill:#5C6971}
+    .axis-label{font:700 13px "Segoe UI",sans-serif;fill:#344955}
+  </style></defs>
+  <rect width="840" height="420" rx="10" class="bg"/>
+  <text x="34" y="38" class="title">图 3｜添加生物炭对农业沼液 N₂O 的配对效应</text>
+  <text x="34" y="63" class="subtitle">同一重复区组内 SLA+ − SLA；柱值为配对均值变化，负值才表示减排</text>
+  <line x1="70" y1="335.06620179938494" x2="810" y2="335.06620179938494" class="grid"/><text x="60" y="339.06620179938494" text-anchor="end" class="tick">-30%</text><line x1="70" y1="311.0595816194465" x2="810" y2="311.0595816194465" class="grid"/><text x="60" y="315.0595816194465" text-anchor="end" class="tick">-25%</text><line x1="70" y1="287.05296143950795" x2="810" y2="287.05296143950795" class="grid"/><text x="60" y="291.05296143950795" text-anchor="end" class="tick">-20%</text><line x1="70" y1="263.04634125956943" x2="810" y2="263.04634125956943" class="grid"/><text x="60" y="267.04634125956943" text-anchor="end" class="tick">-15%</text><line x1="70" y1="239.03972107963097" x2="810" y2="239.03972107963097" class="grid"/><text x="60" y="243.03972107963097" text-anchor="end" class="tick">-10%</text><line x1="70" y1="215.03310089969247" x2="810" y2="215.03310089969247" class="grid"/><text x="60" y="219.03310089969247" text-anchor="end" class="tick">-5%</text><line x1="70" y1="191.02648071975398" x2="810" y2="191.02648071975398" class="grid"/><text x="60" y="195.02648071975398" text-anchor="end" class="tick">0%</text><line x1="70" y1="167.01986053981548" x2="810" y2="167.01986053981548" class="grid"/><text x="60" y="171.01986053981548" text-anchor="end" class="tick">5%</text><line x1="70" y1="143.013240359877" x2="810" y2="143.013240359877" class="grid"/><text x="60" y="147.013240359877" text-anchor="end" class="tick">10%</text><line x1="70" y1="119.0066201799385" x2="810" y2="119.0066201799385" class="grid"/><text x="60" y="123.0066201799385" text-anchor="end" class="tick">15%</text><line x1="70" y1="95" x2="810" y2="95" class="grid"/><text x="60" y="99" text-anchor="end" class="tick">20%</text><line x1="70" y1="191.02648071975398" x2="810" y2="191.02648071975398" stroke="#7D878C" stroke-dasharray="5 5"/><rect x="108" y="132.46896393406266" width="72" height="58.55751678569132" rx="5" fill="#C03A5A"/>
+      <text x="144" y="124.46896393406266" text-anchor="middle" class="label">+12.2%</text>
+      <text x="144" y="375" text-anchor="middle" class="label">青贮玉米</text>
+      <text x="144" y="395" text-anchor="middle" class="small">Holm p=1.0000</text><rect x="256" y="191.02648071975398" width="72" height="137.7682231362952" rx="5" fill="#23877B"/>
+      <text x="292" y="346.7947038560492" text-anchor="middle" class="label">-28.7%</text>
+      <text x="292" y="375" text-anchor="middle" class="label">冬小麦</text>
+      <text x="292" y="395" text-anchor="middle" class="small">Holm p=1.0000</text><rect x="404" y="121.61837542834968" width="72" height="69.4081052914043" rx="5" fill="#C03A5A"/>
+      <text x="440" y="113.61837542834968" text-anchor="middle" class="label">+14.5%</text>
+      <text x="440" y="375" text-anchor="middle" class="label">冬大麦</text>
+      <text x="440" y="395" text-anchor="middle" class="small">Holm p=1.0000</text><rect x="552" y="191.02648071975398" width="72" height="2" rx="5" fill="#23877B"/>
+      <text x="588" y="210.89488743682006" text-anchor="middle" class="label">-0.4%</text>
+      <text x="588" y="375" text-anchor="middle" class="label">牧草</text>
+      <text x="588" y="395" text-anchor="middle" class="small">Holm p=1.0000</text><rect x="700" y="162.2693318663944" width="72" height="28.75714885335958" rx="5" fill="#C03A5A"/>
+      <text x="736" y="154.2693318663944" text-anchor="middle" class="label">+6.0%</text>
+      <text x="736" y="375" text-anchor="middle" class="label">33 个月总量</text>
+      <text x="736" y="395" text-anchor="middle" class="small">Holm p=1.0000</text><line x1="70" y1="348" x2="810" y2="348" class="axis"/><line x1="70" y1="95" x2="70" y2="348" class="axis"/>
+    <text transform="translate(20,221.5) rotate(-90)" text-anchor="middle" class="axis-label">SLA+ 相对 SLA 的 N₂O 变化（%）</text>
+</svg>
