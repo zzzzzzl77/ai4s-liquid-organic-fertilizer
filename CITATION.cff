@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+title: "液体有机肥的温室气体账单：33 个月多作物田间试验再分析"
+message: "使用本仓库的工作流或网页时，请引用本软件及原始论文与数据。"
+type: software
+version: 1.0.0
+date-released: 2026-12-19
+license: MIT
+identifiers:
+  - type: url
+    value: "https://github.com/zzzzzzl77/ai4s-liquid-organic-fertilizer"
+preferred-citation:
+  type: article
+  title: "Emissions of nitrous oxide and methane after field application of liquid organic fertilizers and biochar"
+  authors:
+    - family-names: Efosa
+      given-names: Norah
+    - family-names: Krause
+      given-names: Hans-Martin
+    - family-names: Hüppi
+      given-names: Roman
+    - family-names: Krauss
+      given-names: Maike
+    - family-names: Vaucher
+      given-names: Nadège
+    - family-names: Zourek
+      given-names: Flora
+    - family-names: Mayer
+      given-names: Jochen
+    - family-names: Six
+      given-names: Johan
+    - family-names: Bünemann
+      given-names: Else K.
+  journal: Agriculture, Ecosystems & Environment
+  volume: 356
+  start: 108642
+  year: 2023
+  doi: 10.1016/j.agee.2023.108642
+references:
+  - type: dataset
+    title: "Emissions of nitrous oxide and methane after field application of liquid organic fertilizers and biochar"
+    authors:
+      - family-names: Efosa
+        given-names: Norah
+      - family-names: Krause
+        given-names: Hans-Martin
+      - family-names: Hüppi
+        given-names: Roman
+    repository: Zenodo
+    year: 2023
+    doi: 10.5281/zenodo.7633755
