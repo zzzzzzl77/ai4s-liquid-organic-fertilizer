@@ -1,0 +1,193 @@
+{
+  "status": "success",
+  "workflow": "agricultural-ghg-workflow",
+  "command": "node scripts/run_workflow.mjs",
+  "started_at": "2026-12-19T10:20:45.861Z",
+  "finished_at": "2026-12-19T10:20:46.026Z",
+  "duration_ms": 165,
+  "node_version": "v24.22.3",
+  "platform": "win32",
+  "skill": {
+    "path": "skills/agricultural-ghg-workflow/SKILL.md",
+    "sha256": "9f6c02cf6c9e02db6d15bf5a7df0af29d368b48e857926eafe898579d4e20567",
+    "bytes": 7620
+  },
+  "inputs": {
+    "data/raw/data_ghg.csv": "68831c65b1758fb5129fc4630a88375f28626fd0f5b1f6c7d90b92a50825761e",
+    "data/raw/data_nmin.csv": "d46cd68dab6ccfc6bdb76f9e0acbc2104fe7cd9369e0f0619337a0d19cc021d6",
+    "data/raw/data_soil_water.csv": "73784d29abc13c4654bb487d8ee34a03e982d427bd44fc1cb5f3153e8d08e455",
+    "data/raw/data_soil_temp.csv": "5e6f112fcaa0c02e63142ab7d6697a8e63dbb72ade4d13aaaff0f15938d1f50e",
+    "data/raw/data_ph.csv": "c8da92435a5291fc8f150357f5d14563ca8ebf8dc897cd83ad256830ba498b34",
+    "data/raw/data_poxc.csv": "b7b32207d3aa54bc1e8086ac0764a9692cd1b99663857c800a1998e5ca0fb920",
+    "data/raw/README_for_data_ghg.txt": "89c70a95def4fd26049603d288959289cd42a62ae56e76b6d04ca9226828a705",
+    "data/raw/README_for_data_nmin.txt": "7b6175fabc2828f618a5c9835b9bba2826cfef2a8f650d934b1ab112a541bfc7",
+    "data/raw/README_for_data_soil_water.txt": "0fad35874f833cad75ecf09fe643cd7e8d0afb686bff5d584b87b0b3bb05adff",
+    "data/raw/README_for_data_soil_temp.txt": "582530cf446a71ab5f2fdabc550ee8b2f645322d82854a73b13823e46d8e6dfc",
+    "data/raw/README_for_data_ph.txt": "d6ff92cd4bb01b7287b68525df5ba23341e7fb243b4d2f6d816df9a3d2e6d9b0",
+    "data/raw/README_for_data_poxc.txt": "e96c9baeefb0b304714bffe7eabdfde059c2816df9b3628f225848ef1c4128fa"
+  },
+  "stages": [
+    {
+      "name": "load_skill",
+      "status": "passed",
+      "duration_ms": 1,
+      "detail": "读取并校验 agricultural-ghg-workflow SKILL.md"
+    },
+    {
+      "name": "ingest_and_join",
+      "status": "passed",
+      "duration_ms": 65,
+      "detail": "6 表行数通过；连接 2784 条通量观测；清洗哨兵值 8"
+    },
+    {
+      "name": "trapezoid_integration",
+      "status": "passed",
+      "duration_ms": 7,
+      "detail": "96 条地块×作物序列；插值 N2O=7、CH4=6"
+    },
+    {
+      "name": "load_and_treatment_tests",
+      "status": "passed",
+      "duration_ms": 8,
+      "detail": "作物份额 Friedman p=0.00000；生物炭配对完成"
+    },
+    {
+      "name": "methane_pulse_analysis",
+      "status": "passed",
+      "duration_ms": 3,
+      "detail": "CH4 早期窗口与最高 15 个脉冲已输出"
+    },
+    {
+      "name": "driver_models",
+      "status": "passed",
+      "duration_ms": 21,
+      "detail": "Spearman 相关与 5 个固定效应 OLS 模型完成"
+    },
+    {
+      "name": "tables_and_processed_data",
+      "status": "passed",
+      "duration_ms": 33,
+      "detail": "写出 3 份预处理 CSV 与 10 份统计表"
+    },
+    {
+      "name": "offline_figures",
+      "status": "passed",
+      "duration_ms": 13,
+      "detail": "写出 4 张离线 SVG"
+    },
+    {
+      "name": "site_data",
+      "status": "passed",
+      "duration_ms": 13,
+      "detail": "写出 Pages 数据载荷与 .nojekyll"
+    }
+  ],
+  "qc_status": "passed",
+  "outputs": [
+    {
+      "path": "data/processed/flux_observations.csv",
+      "bytes": 186571,
+      "sha256": "177e9827555f42af2ecb4e95888e10db3bada89d2d82303f8cbc566e56e08398"
+    },
+    {
+      "path": "data/processed/plot_crop_loads.csv",
+      "bytes": 6477,
+      "sha256": "2997af90ab39ff82bc00e60c7f19ea2404acc590d414804642e02dc357d4cf85"
+    },
+    {
+      "path": "data/processed/plot_overall_loads.csv",
+      "bytes": 1224,
+      "sha256": "b1b59fb0144ecf3229f390e747cb76ecbaf075cc17ed3ab628d7909f4b9cde79"
+    },
+    {
+      "path": "analysis/results.json",
+      "bytes": 61754,
+      "sha256": "f7f9872273fa0c19c6cf4255721cbc63464e7ee9369da804852580cd03ee6f25"
+    },
+    {
+      "path": "analysis/tables/sample_inventory.csv",
+      "bytes": 129,
+      "sha256": "b30e85bf36c961ed33f40c57f70c870e4efdbde125b101f0cb9ffaeaaddbc789"
+    },
+    {
+      "path": "analysis/tables/crop_shares.csv",
+      "bytes": 333,
+      "sha256": "0005a3ae9bd32064a87a0b38a1de5ccb14abd90a19c763bb1756c398027104cf"
+    },
+    {
+      "path": "analysis/tables/crop_treatment_loads.csv",
+      "bytes": 1082,
+      "sha256": "097dc223999289549f676afe7e10c16d19642a8fc726e9f6c3825d20483ef291"
+    },
+    {
+      "path": "analysis/tables/overall_treatment_loads.csv",
+      "bytes": 414,
+      "sha256": "ae279bffb0de163756d005caa648d7d91fafbd92a4b6066fda2d817d365dd2d1"
+    },
+    {
+      "path": "analysis/tables/treatment_tests.csv",
+      "bytes": 186,
+      "sha256": "1af505a576dd888685074877d38ec097ae95228fbff818c573d34b53a3c2c8ea"
+    },
+    {
+      "path": "analysis/tables/biochar_paired.csv",
+      "bytes": 485,
+      "sha256": "4516a3280e3998b13561172efbbda9e7f9239e89ccc00af95a108ea43ba69a38"
+    },
+    {
+      "path": "analysis/tables/ch4_early_30d.csv",
+      "bytes": 1157,
+      "sha256": "152fd24c94f8b4025847477ba88ff8d297790a5950829ed0ce21bc1a1590df9a"
+    },
+    {
+      "path": "analysis/tables/ch4_top_pulses.csv",
+      "bytes": 711,
+      "sha256": "155138c001d5a4af809901e5c275b0b8818174db75c0926d82997fb4a56d6699"
+    },
+    {
+      "path": "analysis/tables/driver_correlations.csv",
+      "bytes": 527,
+      "sha256": "e4c790c1c951151f2bd01cbe7ab44aa936a89d9f046b419086fecb3a3394c36e"
+    },
+    {
+      "path": "analysis/tables/driver_models.csv",
+      "bytes": 2153,
+      "sha256": "e63c0ca2d6e7988d08a8ceef16cef90cac27ee9e9a0160b063840a17da5907f7"
+    },
+    {
+      "path": "analysis/figures/01_crop_treatment_load.svg",
+      "bytes": 16489,
+      "sha256": "5877bf337450ee7dc14d8d0d8d1191c5daf54741ef4e9d0c368109393cc4dc05"
+    },
+    {
+      "path": "analysis/figures/02_n2o_timeseries.svg",
+      "bytes": 7926,
+      "sha256": "5d3fadf16b51a1650d39399e87f58be4a63e01bf0a109a8982a9e21052cb457b"
+    },
+    {
+      "path": "analysis/figures/03_biochar_paired.svg",
+      "bytes": 4797,
+      "sha256": "576bcfaafa1b1cbb60fb88b6c7d8ee0cb3e9e3fc76dfe39151e386b2c3e77915"
+    },
+    {
+      "path": "analysis/figures/04_nitrate_n2o.svg",
+      "bytes": 114987,
+      "sha256": "f90c320f0cc4062de350c5bd26d77a76294156e06c0c0a3bca7e7ac005766a69"
+    },
+    {
+      "path": "docs/data/results.json",
+      "bytes": 61754,
+      "sha256": "f7f9872273fa0c19c6cf4255721cbc63464e7ee9369da804852580cd03ee6f25"
+    },
+    {
+      "path": "docs/data/plots.json",
+      "bytes": 51287,
+      "sha256": "2e20bbb3f31bacb63d712671fc261d0b67c3731825bec6b6840a3588a97cda56"
+    },
+    {
+      "path": "docs/data/observations.json",
+      "bytes": 885075,
+      "sha256": "ed38d2c893e9e9b23811721efd9d4ff0ecb9c75d3af50a4284ae70b888f8af72"
+    }
+  ]
+}
