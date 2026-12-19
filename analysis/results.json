@@ -1,0 +1,2163 @@
+{
+  "metadata": {
+    "title": "液体有机肥的温室气体账单：33 个月多作物田间试验再分析",
+    "generated_at": "2026-12-19T10:20:45.967Z",
+    "workflow": "agricultural-ghg-workflow",
+    "workflow_version": "1.0.0",
+    "scope": "范围受控复现 Efosa et al. (2023) 的作物分配、处理相对负荷、生物炭配对效应、CH₄ 脉冲与环境驱动方向。"
+  },
+  "provenance": {
+    "paper": {
+      "citation": "Efosa N, Krause H-M, Hüppi R, Krauss M, Vaucher N, Zourek F, Mayer J, Six J, Bünemann EK (2023). Emissions of nitrous oxide and methane after field application of liquid organic fertilizers and biochar. Agriculture, Ecosystems & Environment 356:108642.",
+      "doi": "10.1016/j.agee.2023.108642",
+      "url": "https://doi.org/10.1016/j.agee.2023.108642"
+    },
+    "dataset": {
+      "citation": "Efosa N et al. (2023). Emissions of nitrous oxide and methane after field application of liquid organic fertilizers and biochar [Data set]. Zenodo.",
+      "doi": "10.5281/zenodo.7633755",
+      "url": "https://zenodo.org/records/7633755",
+      "license": "CC-BY-4.0",
+      "files": {
+        "data/raw/data_ghg.csv": {
+          "sha256": "68831c65b1758fb5129fc4630a88375f28626fd0f5b1f6c7d90b92a50825761e",
+          "rows": 2784
+        },
+        "data/raw/data_nmin.csv": {
+          "sha256": "d46cd68dab6ccfc6bdb76f9e0acbc2104fe7cd9369e0f0619337a0d19cc021d6",
+          "rows": 1920
+        },
+        "data/raw/data_soil_water.csv": {
+          "sha256": "73784d29abc13c4654bb487d8ee34a03e982d427bd44fc1cb5f3153e8d08e455",
+          "rows": 1915
+        },
+        "data/raw/data_soil_temp.csv": {
+          "sha256": "5e6f112fcaa0c02e63142ab7d6697a8e63dbb72ade4d13aaaff0f15938d1f50e",
+          "rows": 123
+        },
+        "data/raw/data_ph.csv": {
+          "sha256": "c8da92435a5291fc8f150357f5d14563ca8ebf8dc897cd83ad256830ba498b34",
+          "rows": 240
+        },
+        "data/raw/data_poxc.csv": {
+          "sha256": "b7b32207d3aa54bc1e8086ac0764a9692cd1b99663857c800a1998e5ca0fb920",
+          "rows": 264
+        }
+      }
+    },
+    "paper_benchmarks": {
+      "crop_n2o_mean_kg_n_ha_crop": {
+        "maize": 3.4,
+        "wheat": 0.2,
+        "barley": 0.04,
+        "grass": 0.5
+      },
+      "crop_n2o_sd_kg_n_ha_crop": {
+        "maize": 1.1,
+        "wheat": 0.1,
+        "barley": 0.02,
+        "grass": 0.2
+      },
+      "cumulative_range_kg_n_ha_crop": [
+        0.03,
+        3.9
+      ],
+      "annual_co2e_t_ha": {
+        "NON": 0.56,
+        "MIN": 0.68,
+        "SLU": 0.65,
+        "SLA": 0.69,
+        "SLA+": 0.77,
+        "LID": 0.58
+      },
+      "relative_co2e_to_non": {
+        "NON": 100,
+        "MIN": 121.42857142857142,
+        "SLU": 116.07142857142856,
+        "SLA": 123.2142857142857,
+        "SLA+": 137.5,
+        "LID": 103.57142857142856
+      },
+      "highlights": [
+        "N2O emissions were strongly affected by crop and position in the rotation.",
+        "Highest N2O emissions occurred in maize after grass-clover ley.",
+        "No consistent effect of mineral vs. liquid organic fertilizers on N2O emissions.",
+        "Biochar amendment did not alter field N2O emissions.",
+        "Short-lived CH4 peaks occurred after biochar-amended digestate application."
+      ]
+    },
+    "unit_audit": {
+      "readme_declared_flux_unit": "µg N2O-N m⁻² h⁻¹（README_for_data_ghg.txt）",
+      "raw_n2o_max": 9.395978,
+      "paper_reported_peak_up_to_microg_n_m2_h": 4000,
+      "finding": "公开表数值峰值与论文图 2 报告的约 4000 µg 尺度存在显著差异，且原始发布说明未给出与论文累计量一致的尺度换算。",
+      "decision": "累计比较统一采用无量纲相对负荷指数（未施肥 33 个月均值 = 100）和作物贡献份额；不擅自乘经验系数。",
+      "raw_file_readme_nominal_kg_n_ha_crop_range": [
+        0.00019065168,
+        0.022739373360000006
+      ]
+    }
+  },
+  "qc": {
+    "table_rows": {
+      "data_ghg.csv": 2784,
+      "data_nmin.csv": 1920,
+      "data_soil_water.csv": 1915,
+      "data_soil_temp.csv": 123,
+      "data_ph.csv": 240,
+      "data_poxc.csv": 264
+    },
+    "expected_rows_match": true,
+    "duplicate_keys": 0,
+    "sentinel_values_cleaned": 8,
+    "wfps_over_100_cleaned": 5,
+    "invalid_values_after_cleaning": 0,
+    "negative_gas_fluxes": 0,
+    "ghg_missing": {
+      "Nitrous_oxide": 7,
+      "Methane": 6
+    },
+    "joined_observations": {
+      "nmin": 1641,
+      "soil_water": 1640,
+      "soil_temp": 2736,
+      "ph": 239,
+      "poxc": 261,
+      "complete_core_drivers": 1584
+    },
+    "sample_counts": {
+      "treatments": {
+        "NON": 464,
+        "MIN": 464,
+        "SLU": 464,
+        "SLA": 464,
+        "SLA+": 464,
+        "LID": 464
+      },
+      "crops": {
+        "maize": 696,
+        "wheat": 936,
+        "barley": 744,
+        "grass": 408
+      },
+      "years": {
+        "2018": 864,
+        "2019": 864,
+        "2020": 1056
+      }
+    }
+  },
+  "crop_bounds": {
+    "maize": {
+      "first_day": 15,
+      "last_day": 153,
+      "first_date": "2018-04-27",
+      "last_date": "2018-09-12"
+    },
+    "wheat": {
+      "first_day": 168,
+      "last_day": 517,
+      "first_date": "2018-09-27",
+      "last_date": "2019-09-11"
+    },
+    "barley": {
+      "first_day": 533,
+      "last_day": 796,
+      "first_date": "2019-09-27",
+      "last_date": "2020-06-16"
+    },
+    "grass": {
+      "first_day": 812,
+      "last_day": 985,
+      "first_date": "2020-07-02",
+      "last_date": "2020-12-22"
+    }
+  },
+  "integration": {
+    "method": "地块×作物内线性插值缺失后，按 Days×24 小时做梯形积分；四作物相加得到 33 个月总量。",
+    "plot_crop_series": 96,
+    "n2o_interpolated_missing": 7,
+    "ch4_interpolated_missing": 6,
+    "non_mean_integrated_n2o": 1427.114655,
+    "index_definition": "n2o_load_index = integrated_n2o / mean(NON overall integrated_n2o) × 100"
+  },
+  "load_summary": {
+    "cropSummary": [
+      {
+        "crop": "maize",
+        "n": 24,
+        "mean": 0.6780355321426974,
+        "sd": 0.11479323041859009,
+        "se": 0.023432070037606865,
+        "ci95_low": 0.6295626021981399,
+        "ci95_high": 0.726508462087255,
+        "n2o_load_index": {
+          "n": 24,
+          "mean": 80.65921598990235,
+          "sd": 27.320279829998665,
+          "se": 5.576728767795657,
+          "ci95_low": 69.12287359901192,
+          "ci95_high": 92.19555838079278
+        }
+      },
+      {
+        "crop": "wheat",
+        "n": 24,
+        "mean": 0.06663441469085618,
+        "sd": 0.025437192265691244,
+        "se": 0.0051923451283345246,
+        "ci95_low": 0.055893230439964914,
+        "ci95_high": 0.07737559894174745,
+        "n2o_load_index": {
+          "n": 24,
+          "mean": 7.841444000867611,
+          "sd": 4.036267009827687,
+          "se": 0.8238995533089207,
+          "ci95_low": 6.137077922036347,
+          "ci95_high": 9.545810079698875
+        }
+      },
+      {
+        "crop": "barley",
+        "n": 24,
+        "mean": 0.02162903274266093,
+        "sd": 0.010015690451938349,
+        "se": 0.0020444442524095332,
+        "ci95_low": 0.017399777586648183,
+        "ci95_high": 0.025858287898673674,
+        "n2o_load_index": {
+          "n": 24,
+          "mean": 2.4083568464231067,
+          "sd": 0.8573287994464827,
+          "se": 0.17500150836973133,
+          "ci95_low": 2.046338644796724,
+          "ci95_high": 2.7703750480494893
+        }
+      },
+      {
+        "crop": "grass",
+        "n": 24,
+        "mean": 0.2337010204237854,
+        "sd": 0.09921411983358686,
+        "se": 0.020251997405969342,
+        "ci95_low": 0.19180657192131023,
+        "ci95_high": 0.2755954689262606,
+        "n2o_load_index": {
+          "n": 24,
+          "mean": 27.399360459934453,
+          "sd": 13.661628498958205,
+          "se": 2.7886682398260394,
+          "ci95_low": 21.630560690611738,
+          "ci95_high": 33.16816022925717
+        }
+      }
+    ],
+    "cropTreatment": [
+      {
+        "crop": "maize",
+        "treatment": "NON",
+        "n": 4,
+        "mean": 69.26007623402899,
+        "sd": 19.4032742404897,
+        "se": 9.70163712024485,
+        "ci95_low": 38.3851370725408,
+        "ci95_high": 100.13501539551717
+      },
+      {
+        "crop": "maize",
+        "treatment": "MIN",
+        "n": 4,
+        "mean": 80.42777109593902,
+        "sd": 14.64362021546406,
+        "se": 7.32181010773203,
+        "ci95_low": 57.126503606098055,
+        "ci95_high": 103.72903858577999
+      },
+      {
+        "crop": "maize",
+        "treatment": "SLU",
+        "n": 4,
+        "mean": 80.23301799812293,
+        "sd": 37.44455493957212,
+        "se": 18.72227746978606,
+        "ci95_low": 20.65037532868069,
+        "ci95_high": 139.81566066756517
+      },
+      {
+        "crop": "maize",
+        "treatment": "SLA",
+        "n": 4,
+        "mean": 86.8161757472808,
+        "sd": 16.27198727781075,
+        "se": 8.135993638905376,
+        "ci95_low": 60.92381289078193,
+        "ci95_high": 112.70853860377966
+      },
+      {
+        "crop": "maize",
+        "treatment": "SLA+",
+        "n": 4,
+        "mean": 97.40437939795385,
+        "sd": 42.598214671415604,
+        "se": 21.299107335707802,
+        "ci95_low": 29.621114054857983,
+        "ci95_high": 165.18764474104972
+      },
+      {
+        "crop": "maize",
+        "treatment": "LID",
+        "n": 4,
+        "mean": 69.8138754660886,
+        "sd": 29.919423794956465,
+        "se": 14.959711897478233,
+        "ci95_low": 22.205395682382317,
+        "ci95_high": 117.42235524979489
+      },
+      {
+        "crop": "wheat",
+        "treatment": "NON",
+        "n": 4,
+        "mean": 6.872013727586589,
+        "sd": 3.575531903728576,
+        "se": 1.787765951864288,
+        "ci95_low": 1.1825445880320435,
+        "ci95_high": 12.561482867141134
+      },
+      {
+        "crop": "wheat",
+        "treatment": "MIN",
+        "n": 4,
+        "mean": 7.42044009070876,
+        "sd": 4.749240497509334,
+        "se": 2.374620248754667,
+        "ci95_low": -0.13666133487908194,
+        "ci95_high": 14.9775415162966
+      },
+      {
+        "crop": "wheat",
+        "treatment": "SLU",
+        "n": 4,
+        "mean": 8.615591786491745,
+        "sd": 2.2797845382898885,
+        "se": 1.1398922691449442,
+        "ci95_low": 4.987945851656713,
+        "ci95_high": 12.243237721326777
+      },
+      {
+        "crop": "wheat",
+        "treatment": "SLA",
+        "n": 4,
+        "mean": 10.54841763922605,
+        "sd": 7.947734928316835,
+        "se": 3.9738674641584173,
+        "ci95_low": -2.098202170504777,
+        "ci95_high": 23.195037448956878
+      },
+      {
+        "crop": "wheat",
+        "treatment": "SLA+",
+        "n": 4,
+        "mean": 7.521675965131196,
+        "sd": 1.3783600409395549,
+        "se": 0.6891800204697774,
+        "ci95_low": 5.328397558653287,
+        "ci95_high": 9.714954371609107
+      },
+      {
+        "crop": "wheat",
+        "treatment": "LID",
+        "n": 4,
+        "mean": 6.070524796061322,
+        "sd": 1.7090991617613438,
+        "se": 0.8545495808806719,
+        "ci95_low": 3.350966643849163,
+        "ci95_high": 8.79008294827348
+      },
+      {
+        "crop": "barley",
+        "treatment": "NON",
+        "n": 4,
+        "mean": 2.061750112151991,
+        "sd": 0.9449993220085203,
+        "se": 0.47249966100426016,
+        "ci95_low": 0.5580453140320898,
+        "ci95_high": 3.5654549102718924
+      },
+      {
+        "crop": "barley",
+        "treatment": "MIN",
+        "n": 4,
+        "mean": 2.1263395266584237,
+        "sd": 0.5035380005257825,
+        "se": 0.25176900026289123,
+        "ci95_low": 1.3250982032075127,
+        "ci95_high": 2.9275808501093348
+      },
+      {
+        "crop": "barley",
+        "treatment": "SLU",
+        "n": 4,
+        "mean": 2.931857216475714,
+        "sd": 0.6907280435632686,
+        "se": 0.3453640217816343,
+        "ci95_low": 1.8327547630533247,
+        "ci95_high": 4.030959669898103
+      },
+      {
+        "crop": "barley",
+        "treatment": "SLA",
+        "n": 4,
+        "mean": 2.1763198837026865,
+        "sd": 0.20991062323045198,
+        "se": 0.10495531161522599,
+        "ci95_low": 1.8423052405417852,
+        "ci95_high": 2.5103345268635877
+      },
+      {
+        "crop": "barley",
+        "treatment": "SLA+",
+        "n": 4,
+        "mean": 2.490929434117542,
+        "sd": 1.5019565820051295,
+        "se": 0.7509782910025647,
+        "ci95_low": 0.10098135020926868,
+        "ci95_high": 4.880877518025815
+      },
+      {
+        "crop": "barley",
+        "treatment": "LID",
+        "n": 4,
+        "mean": 2.6629449054322825,
+        "sd": 0.9552759622985408,
+        "se": 0.4776379811492704,
+        "ci95_low": 1.1428876793764413,
+        "ci95_high": 4.183002131488124
+      },
+      {
+        "crop": "grass",
+        "treatment": "NON",
+        "n": 4,
+        "mean": 21.806159926232414,
+        "sd": 11.263228327625553,
+        "se": 5.631614163812777,
+        "ci95_low": 3.883850265127883,
+        "ci95_high": 39.728469587336946
+      },
+      {
+        "crop": "grass",
+        "treatment": "MIN",
+        "n": 4,
+        "mean": 29.471649423991092,
+        "sd": 12.045608527655709,
+        "se": 6.0228042638278545,
+        "ci95_low": 10.304398276326694,
+        "ci95_high": 48.63890057165549
+      },
+      {
+        "crop": "grass",
+        "treatment": "SLU",
+        "n": 4,
+        "mean": 29.501349770667165,
+        "sd": 14.259878330345261,
+        "se": 7.1299391651726305,
+        "ci95_low": 6.810701252135374,
+        "ci95_high": 52.191998289198956
+      },
+      {
+        "crop": "grass",
+        "treatment": "SLA",
+        "n": 4,
+        "mean": 30.009065179139377,
+        "sd": 23.077659935736374,
+        "se": 11.538829967868187,
+        "ci95_low": -6.712641563453737,
+        "ci95_high": 66.7307719217325
+      },
+      {
+        "crop": "grass",
+        "treatment": "SLA+",
+        "n": 4,
+        "mean": 29.892286685262857,
+        "sd": 15.321903043889465,
+        "se": 7.660951521944733,
+        "ci95_low": 5.511719856436304,
+        "ci95_high": 54.272853514089405
+      },
+      {
+        "crop": "grass",
+        "treatment": "LID",
+        "n": 4,
+        "mean": 23.71565177431382,
+        "sd": 9.973884742662058,
+        "se": 4.986942371331029,
+        "ci95_low": 7.844975474187763,
+        "ci95_high": 39.586328074439876
+      }
+    ],
+    "overallTreatment": [
+      {
+        "treatment": "NON",
+        "n": 4,
+        "mean": 100,
+        "sd": 28.64384705342873,
+        "se": 14.321923526714365,
+        "ci95_low": 54.42124745729179,
+        "ci95_high": 145.5787525427082,
+        "paper_annual_co2e_t_ha": 0.56
+      },
+      {
+        "treatment": "MIN",
+        "n": 4,
+        "mean": 119.4462001372973,
+        "sd": 25.692172372719842,
+        "se": 12.846086186359921,
+        "ci95_low": 78.56422067844423,
+        "ci95_high": 160.32817959615036,
+        "paper_annual_co2e_t_ha": 0.68
+      },
+      {
+        "treatment": "SLU",
+        "n": 4,
+        "mean": 121.28181677175755,
+        "sd": 31.88857825205033,
+        "se": 15.944289126025165,
+        "ci95_low": 70.53997282956932,
+        "ci95_high": 172.0236607139458,
+        "paper_annual_co2e_t_ha": 0.65
+      },
+      {
+        "treatment": "SLA",
+        "n": 4,
+        "mean": 129.54997844934888,
+        "sd": 29.159411203500703,
+        "se": 14.579705601750351,
+        "ci95_low": 83.15084829562389,
+        "ci95_high": 175.94910860307388,
+        "paper_annual_co2e_t_ha": 0.69
+      },
+      {
+        "treatment": "SLA+",
+        "n": 4,
+        "mean": 137.30927148246545,
+        "sd": 43.57179514834514,
+        "se": 21.78589757417257,
+        "ci95_low": 67.97682234587941,
+        "ci95_high": 206.64172061905148,
+        "paper_annual_co2e_t_ha": 0.77
+      },
+      {
+        "treatment": "LID",
+        "n": 4,
+        "mean": 102.26299694189603,
+        "sd": 35.00388717676876,
+        "se": 17.50194358838438,
+        "ci95_low": 46.56400131861632,
+        "ci95_high": 157.96199256517576,
+        "paper_annual_co2e_t_ha": 0.58
+      }
+    ],
+    "friedman": {
+      "n": 24,
+      "k": 4,
+      "statistic": 72,
+      "df": 3,
+      "p": 1.5919004547055309e-15,
+      "kendall_w": 1,
+      "mean_rank": [
+        4,
+        2,
+        1,
+        3
+      ],
+      "tie_correction": 1,
+      "labels": [
+        "maize",
+        "wheat",
+        "barley",
+        "grass"
+      ],
+      "crop_means": {
+        "maize": 0.6780355321426974,
+        "wheat": 0.06663441469085618,
+        "barley": 0.02162903274266093,
+        "grass": 0.2337010204237854
+      }
+    },
+    "treatmentTests": [
+      {
+        "scope": "maize",
+        "n": 24,
+        "k": 6,
+        "statistic": 2.3799999999999955,
+        "df": 5,
+        "p": 0.7944487489272485,
+        "eta_squared_h": 0,
+        "tie_correction": 1,
+        "groups": [
+          {
+            "label": "NON",
+            "n": 4,
+            "mean": 69.26007623402899,
+            "sd": 19.4032742404897,
+            "median": 66.53581999688737,
+            "mean_rank": 8.75
+          },
+          {
+            "label": "MIN",
+            "n": 4,
+            "mean": 80.42777109593902,
+            "sd": 14.64362021546406,
+            "median": 78.83880612241347,
+            "mean_rank": 13.25
+          },
+          {
+            "label": "SLU",
+            "n": 4,
+            "mean": 80.23301799812293,
+            "sd": 37.44455493957212,
+            "median": 76.8358718872521,
+            "mean_rank": 12
+          },
+          {
+            "label": "SLA",
+            "n": 4,
+            "mean": 86.8161757472808,
+            "sd": 16.27198727781075,
+            "median": 79.67649102447201,
+            "mean_rank": 14.75
+          },
+          {
+            "label": "SLA+",
+            "n": 4,
+            "mean": 97.40437939795385,
+            "sd": 42.598214671415604,
+            "median": 83.82983832507838,
+            "mean_rank": 15.25
+          },
+          {
+            "label": "LID",
+            "n": 4,
+            "mean": 69.8138754660886,
+            "sd": 29.919423794956465,
+            "median": 72.89610994850307,
+            "mean_rank": 11
+          }
+        ],
+        "p_holm": 1
+      },
+      {
+        "scope": "wheat",
+        "n": 24,
+        "k": 6,
+        "statistic": 2.510000000000005,
+        "df": 5,
+        "p": 0.7749883094942479,
+        "eta_squared_h": 0,
+        "tie_correction": 1,
+        "groups": [
+          {
+            "label": "NON",
+            "n": 4,
+            "mean": 6.872013727586589,
+            "sd": 3.575531903728576,
+            "median": 6.923590032084702,
+            "mean_rank": 11.75
+          },
+          {
+            "label": "MIN",
+            "n": 4,
+            "mean": 7.42044009070876,
+            "sd": 4.749240497509334,
+            "median": 6.21874505240786,
+            "mean_rank": 10.75
+          },
+          {
+            "label": "SLU",
+            "n": 4,
+            "mean": 8.615591786491745,
+            "sd": 2.2797845382898885,
+            "median": 7.867460515987764,
+            "mean_rank": 16
+          },
+          {
+            "label": "SLA",
+            "n": 4,
+            "mean": 10.54841763922605,
+            "sd": 7.947734928316835,
+            "median": 7.129084663488372,
+            "mean_rank": 14
+          },
+          {
+            "label": "SLA+",
+            "n": 4,
+            "mean": 7.521675965131196,
+            "sd": 1.3783600409395549,
+            "median": 7.991106082503231,
+            "mean_rank": 13.5
+          },
+          {
+            "label": "LID",
+            "n": 4,
+            "mean": 6.070524796061322,
+            "sd": 1.7090991617613438,
+            "median": 5.842838464860414,
+            "mean_rank": 9
+          }
+        ],
+        "p_holm": 1
+      },
+      {
+        "scope": "barley",
+        "n": 24,
+        "k": 6,
+        "statistic": 5.540000000000006,
+        "df": 5,
+        "p": 0.353579685679431,
+        "eta_squared_h": 0.030000000000000346,
+        "tie_correction": 1,
+        "groups": [
+          {
+            "label": "NON",
+            "n": 4,
+            "mean": 2.061750112151991,
+            "sd": 0.9449993220085203,
+            "median": 1.7439787274835323,
+            "mean_rank": 8.25
+          },
+          {
+            "label": "MIN",
+            "n": 4,
+            "mean": 2.1263395266584237,
+            "sd": 0.5035380005257825,
+            "median": 2.032479023207844,
+            "mean_rank": 10.75
+          },
+          {
+            "label": "SLU",
+            "n": 4,
+            "mean": 2.931857216475714,
+            "sd": 0.6907280435632686,
+            "median": 2.947704436543677,
+            "mean_rank": 18.5
+          },
+          {
+            "label": "SLA",
+            "n": 4,
+            "mean": 2.1763198837026865,
+            "sd": 0.20991062323045198,
+            "median": 2.119598162209328,
+            "mean_rank": 13.25
+          },
+          {
+            "label": "SLA+",
+            "n": 4,
+            "mean": 2.490929434117542,
+            "sd": 1.5019565820051295,
+            "median": 1.8110493021319303,
+            "mean_rank": 9.75
+          },
+          {
+            "label": "LID",
+            "n": 4,
+            "mean": 2.6629449054322825,
+            "sd": 0.9552759622985408,
+            "median": 2.3759970427884083,
+            "mean_rank": 14.5
+          }
+        ],
+        "p_holm": 1
+      },
+      {
+        "scope": "grass",
+        "n": 24,
+        "k": 6,
+        "statistic": 1.2800000000000011,
+        "df": 5,
+        "p": 0.9369761475632465,
+        "eta_squared_h": 0,
+        "tie_correction": 1,
+        "groups": [
+          {
+            "label": "NON",
+            "n": 4,
+            "mean": 21.806159926232414,
+            "sd": 11.263228327625553,
+            "median": 22.224021937466546,
+            "mean_rank": 10.25
+          },
+          {
+            "label": "MIN",
+            "n": 4,
+            "mean": 29.471649423991092,
+            "sd": 12.045608527655709,
+            "median": 30.611516213460796,
+            "mean_rank": 14.25
+          },
+          {
+            "label": "SLU",
+            "n": 4,
+            "mean": 29.501349770667165,
+            "sd": 14.259878330345261,
+            "median": 30.8559530558531,
+            "mean_rank": 13.75
+          },
+          {
+            "label": "SLA",
+            "n": 4,
+            "mean": 30.009065179139377,
+            "sd": 23.077659935736374,
+            "median": 19.24141266701518,
+            "mean_rank": 11
+          },
+          {
+            "label": "SLA+",
+            "n": 4,
+            "mean": 29.892286685262857,
+            "sd": 15.321903043889465,
+            "median": 25.09102171612133,
+            "mean_rank": 14.25
+          },
+          {
+            "label": "LID",
+            "n": 4,
+            "mean": 23.71565177431382,
+            "sd": 9.973884742662058,
+            "median": 24.76572171420943,
+            "mean_rank": 11.5
+          }
+        ],
+        "p_holm": 1
+      },
+      {
+        "scope": "overall_33_months",
+        "n": 24,
+        "k": 6,
+        "statistic": 3.5,
+        "df": 5,
+        "p": 0.6233876370460916,
+        "eta_squared_h": 0,
+        "tie_correction": 1,
+        "groups": [
+          {
+            "label": "NON",
+            "n": 4,
+            "mean": 100,
+            "sd": 28.64384705342873,
+            "median": 86.84854266316815,
+            "mean_rank": 8.5
+          },
+          {
+            "label": "MIN",
+            "n": 4,
+            "mean": 119.4462001372973,
+            "sd": 25.692172372719842,
+            "median": 110.869775491164,
+            "mean_rank": 13.25
+          },
+          {
+            "label": "SLU",
+            "n": 4,
+            "mean": 121.28181677175755,
+            "sd": 31.88857825205033,
+            "median": 126.22286567437708,
+            "mean_rank": 13.5
+          },
+          {
+            "label": "SLA",
+            "n": 4,
+            "mean": 129.54997844934888,
+            "sd": 29.159411203500703,
+            "median": 124.34588894330986,
+            "mean_rank": 14.75
+          },
+          {
+            "label": "SLA+",
+            "n": 4,
+            "mean": 137.30927148246545,
+            "sd": 43.57179514834514,
+            "median": 130.35276566478817,
+            "mean_rank": 15.75
+          },
+          {
+            "label": "LID",
+            "n": 4,
+            "mean": 102.26299694189603,
+            "sd": 35.00388717676876,
+            "median": 96.87098798659594,
+            "mean_rank": 9.25
+          }
+        ],
+        "p_holm": 1
+      }
+    ],
+    "biochar": [
+      {
+        "scope": "maize",
+        "mean_sla_base": 86.8161757472808,
+        "mean_sla_plus": 97.40437939795385,
+        "percent_change": 12.196118476233032,
+        "label": "maize: SLA+ - SLA",
+        "n": 4,
+        "mean_diff": 10.588203650673064,
+        "sd_diff": 46.540963170652724,
+        "se_diff": 23.270481585326362,
+        "ci95_low": -63.46885437989464,
+        "ci95_high": 84.64526168124077,
+        "t": 0.4550057811158345,
+        "df": 3,
+        "p": 0.6800142062312975,
+        "hedges_g": 0.16545664767848528,
+        "p_holm": 1
+      },
+      {
+        "scope": "wheat",
+        "mean_sla_base": 10.54841763922605,
+        "mean_sla_plus": 7.521675965131196,
+        "percent_change": -28.693798232252487,
+        "label": "wheat: SLA+ - SLA",
+        "n": 4,
+        "mean_diff": -3.026741674094855,
+        "sd_diff": 7.998809639809773,
+        "se_diff": 3.9994048199048864,
+        "ci95_low": -15.754632747143933,
+        "ci95_high": 9.701149398954222,
+        "t": -0.7567980263040331,
+        "df": 3,
+        "p": 0.5041809597110712,
+        "hedges_g": -0.2751992822923757,
+        "p_holm": 1
+      },
+      {
+        "scope": "barley",
+        "mean_sla_base": 2.1763198837026865,
+        "mean_sla_plus": 2.490929434117542,
+        "percent_change": 14.456034371178639,
+        "label": "barley: SLA+ - SLA",
+        "n": 4,
+        "mean_diff": 0.3146095504148553,
+        "sd_diff": 1.6082617451443435,
+        "se_diff": 0.8041308725721718,
+        "ci95_low": -2.244493770068195,
+        "ci95_high": 2.8737128708979056,
+        "t": 0.39124172587543415,
+        "df": 3,
+        "p": 0.7217507391770415,
+        "hedges_g": 0.14226971850015788,
+        "p_holm": 1
+      },
+      {
+        "scope": "grass",
+        "mean_sla_base": 30.009065179139377,
+        "mean_sla_plus": 29.892286685262857,
+        "percent_change": -0.38914405756863557,
+        "label": "grass: SLA+ - SLA",
+        "n": 4,
+        "mean_diff": -0.11677849387651751,
+        "sd_diff": 9.863271235351714,
+        "se_diff": 4.931635617675857,
+        "ci95_low": -15.811444020443592,
+        "ci95_high": 15.577887032690555,
+        "t": -0.02367946517742768,
+        "df": 3,
+        "p": 0.9825952708249098,
+        "hedges_g": -0.008610714609973702,
+        "p_holm": 1
+      },
+      {
+        "scope": "overall_33_months",
+        "mean_sla_base": 129.54997844934888,
+        "mean_sla_plus": 137.30927148246545,
+        "percent_change": 5.989420551042612,
+        "label": "overall_33_months: SLA+ - SLA",
+        "n": 4,
+        "mean_diff": 7.759293033116549,
+        "sd_diff": 52.874375915872136,
+        "se_diff": 26.437187957936068,
+        "ci95_low": -76.37563797752753,
+        "ci95_high": 91.89422404376063,
+        "t": 0.2934991817383255,
+        "df": 3,
+        "p": 0.7882734082334356,
+        "hedges_g": 0.10672697517757292,
+        "p_holm": 1
+      }
+    ]
+  },
+  "methane_pulses": {
+    "early": [
+      {
+        "crop": "maize",
+        "treatment": "NON",
+        "cutoff_day": 45,
+        "n_observations": 40,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "maize",
+        "treatment": "MIN",
+        "cutoff_day": 45,
+        "n_observations": 40,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "maize",
+        "treatment": "SLU",
+        "cutoff_day": 45,
+        "n_observations": 40,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "maize",
+        "treatment": "SLA",
+        "cutoff_day": 45,
+        "n_observations": 40,
+        "nonzero_observations": 2,
+        "nonzero_fraction": 0.05,
+        "row_mean": 0.000109725,
+        "max_flux": 0.004122,
+        "plot_mean_mean": 0.000109725,
+        "plot_mean_sd": 0.00020204242747502317,
+        "plot_means": [
+          0,
+          0.0004122,
+          0,
+          0.0000267
+        ]
+      },
+      {
+        "crop": "maize",
+        "treatment": "SLA+",
+        "cutoff_day": 45,
+        "n_observations": 40,
+        "nonzero_observations": 4,
+        "nonzero_fraction": 0.1,
+        "row_mean": 0.01771955,
+        "max_flux": 0.539678,
+        "plot_mean_mean": 0.01771955,
+        "plot_mean_sd": 0.024428535106100813,
+        "plot_means": [
+          0.053967799999999996,
+          0.0073449,
+          0.0006615,
+          0.008903999999999999
+        ]
+      },
+      {
+        "crop": "maize",
+        "treatment": "LID",
+        "cutoff_day": 45,
+        "n_observations": 40,
+        "nonzero_observations": 2,
+        "nonzero_fraction": 0.05,
+        "row_mean": 0.00023914999999999999,
+        "max_flux": 0.005376,
+        "plot_mean_mean": 0.00023914999999999999,
+        "plot_mean_sd": 0.00028035921600689357,
+        "plot_means": [
+          0,
+          0.000419,
+          0,
+          0.0005376
+        ]
+      },
+      {
+        "crop": "wheat",
+        "treatment": "NON",
+        "cutoff_day": 198,
+        "n_observations": 16,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.0625,
+        "row_mean": 0.000134625,
+        "max_flux": 0.002154,
+        "plot_mean_mean": 0.000134625,
+        "plot_mean_sd": 0.00026925,
+        "plot_means": [
+          0,
+          0,
+          0.0005385,
+          0
+        ]
+      },
+      {
+        "crop": "wheat",
+        "treatment": "MIN",
+        "cutoff_day": 198,
+        "n_observations": 16,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.0625,
+        "row_mean": 0.0009109375,
+        "max_flux": 0.014575,
+        "plot_mean_mean": 0.0009109375,
+        "plot_mean_sd": 0.0018218750000000001,
+        "plot_means": [
+          0,
+          0,
+          0.00364375,
+          0
+        ]
+      },
+      {
+        "crop": "wheat",
+        "treatment": "SLU",
+        "cutoff_day": 198,
+        "n_observations": 16,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "wheat",
+        "treatment": "SLA",
+        "cutoff_day": 198,
+        "n_observations": 16,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.0625,
+        "row_mean": 0.0003590625,
+        "max_flux": 0.005745,
+        "plot_mean_mean": 0.0003590625,
+        "plot_mean_sd": 0.000718125,
+        "plot_means": [
+          0,
+          0,
+          0.00143625,
+          0
+        ]
+      },
+      {
+        "crop": "wheat",
+        "treatment": "SLA+",
+        "cutoff_day": 198,
+        "n_observations": 16,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.0625,
+        "row_mean": 0.0004349375,
+        "max_flux": 0.006959,
+        "plot_mean_mean": 0.0004349375,
+        "plot_mean_sd": 0.000869875,
+        "plot_means": [
+          0,
+          0,
+          0.00173975,
+          0
+        ]
+      },
+      {
+        "crop": "wheat",
+        "treatment": "LID",
+        "cutoff_day": 198,
+        "n_observations": 16,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "barley",
+        "treatment": "NON",
+        "cutoff_day": 563,
+        "n_observations": 4,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "barley",
+        "treatment": "MIN",
+        "cutoff_day": 563,
+        "n_observations": 4,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "barley",
+        "treatment": "SLU",
+        "cutoff_day": 563,
+        "n_observations": 4,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "barley",
+        "treatment": "SLA",
+        "cutoff_day": 563,
+        "n_observations": 4,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "barley",
+        "treatment": "SLA+",
+        "cutoff_day": 563,
+        "n_observations": 4,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "barley",
+        "treatment": "LID",
+        "cutoff_day": 563,
+        "n_observations": 4,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.25,
+        "row_mean": 0.000022,
+        "max_flux": 0.000088,
+        "plot_mean_mean": 0.000022,
+        "plot_mean_sd": 0.000044,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0.000088
+        ]
+      },
+      {
+        "crop": "grass",
+        "treatment": "NON",
+        "cutoff_day": 842,
+        "n_observations": 8,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "grass",
+        "treatment": "MIN",
+        "cutoff_day": 842,
+        "n_observations": 8,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "grass",
+        "treatment": "SLU",
+        "cutoff_day": 842,
+        "n_observations": 8,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.125,
+        "row_mean": 0.00051125,
+        "max_flux": 0.00409,
+        "plot_mean_mean": 0.00051125,
+        "plot_mean_sd": 0.0010225,
+        "plot_means": [
+          0,
+          0.002045,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "grass",
+        "treatment": "SLA",
+        "cutoff_day": 842,
+        "n_observations": 8,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.125,
+        "row_mean": 0.00034775,
+        "max_flux": 0.002782,
+        "plot_mean_mean": 0.00034775,
+        "plot_mean_sd": 0.0006955,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0.001391
+        ]
+      },
+      {
+        "crop": "grass",
+        "treatment": "SLA+",
+        "cutoff_day": 842,
+        "n_observations": 8,
+        "nonzero_observations": 0,
+        "nonzero_fraction": 0,
+        "row_mean": 0,
+        "max_flux": 0,
+        "plot_mean_mean": 0,
+        "plot_mean_sd": 0,
+        "plot_means": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "crop": "grass",
+        "treatment": "LID",
+        "cutoff_day": 842,
+        "n_observations": 8,
+        "nonzero_observations": 1,
+        "nonzero_fraction": 0.125,
+        "row_mean": 0.000692375,
+        "max_flux": 0.005539,
+        "plot_mean_mean": 0.000692375,
+        "plot_mean_sd": 0.00138475,
+        "plot_means": [
+          0,
+          0.0027695,
+          0,
+          0
+        ]
+      }
+    ],
+    "maize_test": {
+      "n": 24,
+      "k": 6,
+      "statistic": 17.093827160493838,
+      "df": 5,
+      "p": 0.00432524601137752,
+      "eta_squared_h": 0.6718792866941021,
+      "tie_correction": 0.7043478260869565,
+      "groups": [
+        {
+          "label": "NON",
+          "n": 4,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "mean_rank": 8.5
+        },
+        {
+          "label": "MIN",
+          "n": 4,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "mean_rank": 8.5
+        },
+        {
+          "label": "SLU",
+          "n": 4,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "mean_rank": 8.5
+        },
+        {
+          "label": "SLA",
+          "n": 4,
+          "mean": 0.000109725,
+          "sd": 0.00020204242747502317,
+          "median": 0.00001335,
+          "mean_rank": 13
+        },
+        {
+          "label": "SLA+",
+          "n": 4,
+          "mean": 0.01771955,
+          "sd": 0.024428535106100813,
+          "median": 0.008124449999999998,
+          "mean_rank": 22.5
+        },
+        {
+          "label": "LID",
+          "n": 4,
+          "mean": 0.00023914999999999999,
+          "sd": 0.00028035921600689357,
+          "median": 0.0002095,
+          "mean_rank": 14
+        }
+      ]
+    },
+    "top_pulses": [
+      {
+        "date": "2020-10-29",
+        "days": 931,
+        "crop": "grass",
+        "treatment": "SLU",
+        "replicate": 3,
+        "ch4": 1.111489,
+        "n2o": 0.02934
+      },
+      {
+        "date": "2018-05-03",
+        "days": 21,
+        "crop": "maize",
+        "treatment": "SLA+",
+        "replicate": 1,
+        "ch4": 0.539678,
+        "n2o": 0.049621
+      },
+      {
+        "date": "2020-10-29",
+        "days": 931,
+        "crop": "grass",
+        "treatment": "SLU",
+        "replicate": 4,
+        "ch4": 0.186436,
+        "n2o": 0.028731
+      },
+      {
+        "date": "2020-10-29",
+        "days": 931,
+        "crop": "grass",
+        "treatment": "MIN",
+        "replicate": 3,
+        "ch4": 0.172542,
+        "n2o": 0
+      },
+      {
+        "date": "2020-10-29",
+        "days": 931,
+        "crop": "grass",
+        "treatment": "SLA+",
+        "replicate": 1,
+        "ch4": 0.160586,
+        "n2o": 0.040397
+      },
+      {
+        "date": "2020-10-29",
+        "days": 931,
+        "crop": "grass",
+        "treatment": "NON",
+        "replicate": 2,
+        "ch4": 0.096103,
+        "n2o": 0.003158
+      },
+      {
+        "date": "2018-05-03",
+        "days": 21,
+        "crop": "maize",
+        "treatment": "SLA+",
+        "replicate": 4,
+        "ch4": 0.08904,
+        "n2o": 0.049458
+      },
+      {
+        "date": "2020-10-30",
+        "days": 932,
+        "crop": "grass",
+        "treatment": "NON",
+        "replicate": 1,
+        "ch4": 0.078706,
+        "n2o": 0.036751
+      },
+      {
+        "date": "2018-05-03",
+        "days": 21,
+        "crop": "maize",
+        "treatment": "SLA+",
+        "replicate": 2,
+        "ch4": 0.073449,
+        "n2o": 0.059787
+      },
+      {
+        "date": "2019-04-17",
+        "days": 370,
+        "crop": "wheat",
+        "treatment": "SLA+",
+        "replicate": 1,
+        "ch4": 0.071259,
+        "n2o": 0.491889
+      },
+      {
+        "date": "2020-04-14",
+        "days": 733,
+        "crop": "barley",
+        "treatment": "SLU",
+        "replicate": 4,
+        "ch4": 0.05226,
+        "n2o": 0.006579
+      },
+      {
+        "date": "2018-06-12",
+        "days": 61,
+        "crop": "maize",
+        "treatment": "SLA+",
+        "replicate": 1,
+        "ch4": 0.041208,
+        "n2o": 0.455421
+      },
+      {
+        "date": "2019-04-17",
+        "days": 370,
+        "crop": "wheat",
+        "treatment": "SLA+",
+        "replicate": 3,
+        "ch4": 0.039822,
+        "n2o": 0.1668
+      },
+      {
+        "date": "2019-04-03",
+        "days": 356,
+        "crop": "wheat",
+        "treatment": "LID",
+        "replicate": 2,
+        "ch4": 0.039294,
+        "n2o": 0.010475
+      },
+      {
+        "date": "2019-04-17",
+        "days": 370,
+        "crop": "wheat",
+        "treatment": "SLA+",
+        "replicate": 2,
+        "ch4": 0.036667,
+        "n2o": 0.317123
+      }
+    ]
+  },
+  "drivers": {
+    "correlations": [
+      {
+        "gas": "n2o",
+        "gas_label": "N₂O",
+        "driver": "nitrate",
+        "driver_label": "NO₃⁻",
+        "unit": "mg kg⁻¹",
+        "n": 1638,
+        "estimate": 0.6704907589610329,
+        "t": 36.55346978915001,
+        "p": 2.346477771261646e-214,
+        "p_holm": 1.173238885630823e-213
+      },
+      {
+        "gas": "n2o",
+        "gas_label": "N₂O",
+        "driver": "ammonium",
+        "driver_label": "NH₄⁺",
+        "unit": "mg kg⁻¹",
+        "n": 1638,
+        "estimate": 0.281451034177146,
+        "t": 11.863567515580648,
+        "p": 3.3427863563253734e-31,
+        "p_holm": 1.3371145425301494e-30
+      },
+      {
+        "gas": "n2o",
+        "gas_label": "N₂O",
+        "driver": "wfps",
+        "driver_label": "WFPS",
+        "unit": "%",
+        "n": 1637,
+        "estimate": -0.2593764530389576,
+        "t": -10.859576354719284,
+        "p": 1.4149054217528963e-26,
+        "p_holm": 4.244716265258689e-26
+      },
+      {
+        "gas": "n2o",
+        "gas_label": "N₂O",
+        "driver": "soil_temp",
+        "driver_label": "土壤温度",
+        "unit": "°C",
+        "n": 2729,
+        "estimate": 0.5831839356704505,
+        "t": 37.48954848145846,
+        "p": 1.875981924294252e-248,
+        "p_holm": 1.1255891545765511e-247
+      },
+      {
+        "gas": "n2o",
+        "gas_label": "N₂O",
+        "driver": "ph",
+        "driver_label": "pH",
+        "unit": "CaCl₂",
+        "n": 239,
+        "estimate": 0.200368893979715,
+        "t": 3.148489632341712,
+        "p": 0.0018518472140650344,
+        "p_holm": 0.0037036944281300687
+      },
+      {
+        "gas": "n2o",
+        "gas_label": "N₂O",
+        "driver": "poxc",
+        "driver_label": "POXC",
+        "unit": "mg kg⁻¹",
+        "n": 261,
+        "estimate": 0.026434635274197215,
+        "t": 0.4255739125578582,
+        "p": 0.6707717616200783,
+        "p_holm": 0.6707717616200783
+      },
+      {
+        "gas": "ch4",
+        "gas_label": "CH₄",
+        "driver": "nitrate",
+        "driver_label": "NO₃⁻",
+        "unit": "mg kg⁻¹",
+        "n": 1639,
+        "estimate": -0.08702580739118218,
+        "t": -3.5344612347109625,
+        "p": 0.00041996753406084897,
+        "p_holm": 0.0016798701362433959
+      },
+      {
+        "gas": "ch4",
+        "gas_label": "CH₄",
+        "driver": "ammonium",
+        "driver_label": "NH₄⁺",
+        "unit": "mg kg⁻¹",
+        "n": 1639,
+        "estimate": 0.012220673376742645,
+        "t": 0.4944836186401216,
+        "p": 0.6210310265255188,
+        "p_holm": 1
+      },
+      {
+        "gas": "ch4",
+        "gas_label": "CH₄",
+        "driver": "wfps",
+        "driver_label": "WFPS",
+        "unit": "%",
+        "n": 1638,
+        "estimate": 0.11098011039410122,
+        "t": 4.516769430507035,
+        "p": 0.000006728682327624509,
+        "p_holm": 0.000033643411638122544
+      },
+      {
+        "gas": "ch4",
+        "gas_label": "CH₄",
+        "driver": "soil_temp",
+        "driver_label": "土壤温度",
+        "unit": "°C",
+        "n": 2730,
+        "estimate": -0.12462025450499457,
+        "t": -6.5600873096268755,
+        "p": 6.410598392978598e-11,
+        "p_holm": 3.846359035787159e-10
+      },
+      {
+        "gas": "ch4",
+        "gas_label": "CH₄",
+        "driver": "ph",
+        "driver_label": "pH",
+        "unit": "CaCl₂",
+        "n": 239,
+        "estimate": 0.0402906828059943,
+        "t": 0.6207712434234369,
+        "p": 0.5353466707569581,
+        "p_holm": 1
+      },
+      {
+        "gas": "ch4",
+        "gas_label": "CH₄",
+        "driver": "poxc",
+        "driver_label": "POXC",
+        "unit": "mg kg⁻¹",
+        "n": 261,
+        "estimate": 0.12754039395712496,
+        "t": 2.0694689616290334,
+        "p": 0.03949384379304322,
+        "p_holm": 0.11848153137912967
+      }
+    ],
+    "models": [
+      {
+        "scope": "overall",
+        "n": 1584,
+        "df": 1579,
+        "r2": 0.4691003915651313,
+        "adjusted_r2": 0.46775549072045775,
+        "sse": 1376.8877433902012,
+        "coefficients": [
+          {
+            "term": "(Intercept)",
+            "beta_log": -7.289101360925514,
+            "se_log": 0.17524413427595115,
+            "ci95_low_log": -7.632837035255592,
+            "ci95_high_log": -6.945365686595436,
+            "multiplicative": 0.0006829414949965027,
+            "multiplicative_ci95_low": 0.00048428497400205216,
+            "multiplicative_ci95_high": 0.0009630880795943955,
+            "t": -41.59398196716592,
+            "p": 5.743774143231715e-256
+          },
+          {
+            "term": "wfps",
+            "beta_log": 0.030390289052574737,
+            "se_log": 0.0018885509374088841,
+            "ci95_low_log": 0.026685957762634216,
+            "ci95_high_log": 0.03409462034251526,
+            "multiplicative": 1.0308567875697803,
+            "multiplicative_ci95_low": 1.0270452165356136,
+            "multiplicative_ci95_high": 1.0346825041094363,
+            "t": 16.09185563947277,
+            "p": 4.5522900567421364e-54
+          },
+          {
+            "term": "soil_temp",
+            "beta_log": 0.09455403657712946,
+            "se_log": 0.005767062078996954,
+            "ci95_low_log": 0.08324213172611798,
+            "ci95_high_log": 0.10586594142814094,
+            "multiplicative": 1.0991685568347591,
+            "multiplicative_ci95_low": 1.0868049266451751,
+            "multiplicative_ci95_high": 1.1116728372438234,
+            "t": 16.395529522993264,
+            "p": 6.543335669183163e-56
+          },
+          {
+            "term": "nitrate",
+            "beta_log": 0.061903325507382576,
+            "se_log": 0.00289561288711779,
+            "ci95_low_log": 0.056223674930405254,
+            "ci95_high_log": 0.0675829760843599,
+            "multiplicative": 1.0638594916799062,
+            "multiplicative_ci95_low": 1.0578342682829474,
+            "multiplicative_ci95_high": 1.069919033606782,
+            "t": 21.378315375920078,
+            "p": 2.9063205414646404e-89
+          },
+          {
+            "term": "ammonium",
+            "beta_log": 0.028996900993549464,
+            "se_log": 0.0043624492271347355,
+            "ci95_low_log": 0.020440098604611146,
+            "ci95_high_log": 0.037553703382487785,
+            "multiplicative": 1.0294214042866154,
+            "multiplicative_ci95_low": 1.0206504280271766,
+            "multiplicative_ci95_high": 1.0382677540749639,
+            "t": 6.646931456115692,
+            "p": 4.109252032276691e-11
+          }
+        ]
+      },
+      {
+        "scope": "maize",
+        "n": 401,
+        "df": 396,
+        "r2": 0.6641791639664921,
+        "adjusted_r2": 0.660787034309588,
+        "sse": 404.4431456500192,
+        "coefficients": [
+          {
+            "term": "(Intercept)",
+            "beta_log": -5.965104302739489,
+            "se_log": 0.48119777864311475,
+            "ci95_low_log": -6.911125953150937,
+            "ci95_high_log": -5.0190826523280405,
+            "multiplicative": 0.002566776871563739,
+            "multiplicative_ci95_low": 0.0009966350001761298,
+            "multiplicative_ci95_high": 0.006610588136308892,
+            "t": -12.396367081244508,
+            "p": 4.789208537274863e-30
+          },
+          {
+            "term": "wfps",
+            "beta_log": 0.07187605079115891,
+            "se_log": 0.003459873496232276,
+            "ci95_low_log": 0.06507403428071275,
+            "ci95_high_log": 0.07867806730160508,
+            "multiplicative": 1.0745221496389823,
+            "multiplicative_ci95_low": 1.0672380336596303,
+            "multiplicative_ci95_high": 1.0818559811868649,
+            "t": 20.774184625371507,
+            "p": 2.3006300339715946e-65
+          },
+          {
+            "term": "soil_temp",
+            "beta_log": -0.04634835016298511,
+            "se_log": 0.021498947708926516,
+            "ci95_low_log": -0.08861469239560858,
+            "ci95_high_log": -0.0040820079303616336,
+            "multiplicative": 0.9547093311069377,
+            "multiplicative_ci95_low": 0.9151981384493959,
+            "multiplicative_ci95_high": 0.9959263121392967,
+            "t": -2.155842731955711,
+            "p": 0.03169772600760979
+          },
+          {
+            "term": "nitrate",
+            "beta_log": 0.0392899937219761,
+            "se_log": 0.0045834125974240055,
+            "ci95_low_log": 0.030279130117912115,
+            "ci95_high_log": 0.048300857326040086,
+            "multiplicative": 1.0400720542873947,
+            "multiplicative_ci95_low": 1.0307422049960406,
+            "multiplicative_ci95_high": 1.049486353490063,
+            "t": 8.572214018885857,
+            "p": 2.305578110613626e-16
+          },
+          {
+            "term": "ammonium",
+            "beta_log": 0.022416342700938088,
+            "se_log": 0.008266063253070189,
+            "ci95_low_log": 0.006165488793994818,
+            "ci95_high_log": 0.03866719660788136,
+            "multiplicative": 1.022669476819484,
+            "multiplicative_ci95_low": 1.0061845345420255,
+            "multiplicative_ci95_high": 1.0394245020812873,
+            "t": 2.7118523067933444,
+            "p": 0.006982328772414564
+          }
+        ]
+      },
+      {
+        "scope": "wheat",
+        "n": 687,
+        "df": 682,
+        "r2": 0.37235328528340284,
+        "adjusted_r2": 0.36867207288037296,
+        "sse": 163.12348739310332,
+        "coefficients": [
+          {
+            "term": "(Intercept)",
+            "beta_log": -5.579643367674324,
+            "se_log": 0.1591587153161553,
+            "ci95_low_log": -5.8921433023164145,
+            "ci95_high_log": -5.267143433032233,
+            "multiplicative": 0.003773911177545381,
+            "multiplicative_ci95_low": 0.0027610525802052436,
+            "multiplicative_ci95_high": 0.005158324646951581,
+            "t": -35.057102318216344,
+            "p": 9.793459079090638e-155
+          },
+          {
+            "term": "wfps",
+            "beta_log": 0.010476906753688113,
+            "se_log": 0.00167213078174846,
+            "ci95_low_log": 0.007193764143674963,
+            "ci95_high_log": 0.013760049363701263,
+            "multiplicative": 1.0105319817116072,
+            "multiplicative_ci95_low": 1.0072197014232067,
+            "multiplicative_ci95_high": 1.013855154559688,
+            "t": 6.265602468446253,
+            "p": 6.579204304652245e-10
+          },
+          {
+            "term": "soil_temp",
+            "beta_log": 0.04290193308076448,
+            "se_log": 0.004650609594772477,
+            "ci95_low_log": 0.033770700829201056,
+            "ci95_high_log": 0.05203316533232791,
+            "multiplicative": 1.0438355240970656,
+            "multiplicative_ci95_low": 1.0343474045318466,
+            "multiplicative_ci95_high": 1.0534106786492625,
+            "t": 9.22501280885595,
+            "p": 3.4928469017149566e-19
+          },
+          {
+            "term": "nitrate",
+            "beta_log": 0.07851083144892478,
+            "se_log": 0.006084779873314839,
+            "ci95_low_log": 0.06656367977114677,
+            "ci95_high_log": 0.09045798312670278,
+            "multiplicative": 1.0816750712071128,
+            "multiplicative_ci95_low": 1.0688290246957957,
+            "multiplicative_ci95_high": 1.094675511833071,
+            "t": 12.90282197277812,
+            "p": 3.084279355616213e-34
+          },
+          {
+            "term": "ammonium",
+            "beta_log": 0.02200495408665993,
+            "se_log": 0.0042001413713592525,
+            "ci95_low_log": 0.01375819297508617,
+            "ci95_high_log": 0.03025171519823369,
+            "multiplicative": 1.0222488487672785,
+            "multiplicative_ci95_low": 1.0138532724522689,
+            "multiplicative_ci95_high": 1.0307139476686193,
+            "t": 5.239098435284018,
+            "p": 2.15310696239703e-7
+          }
+        ]
+      },
+      {
+        "scope": "barley",
+        "n": 356,
+        "df": 351,
+        "r2": 0.32712771474267344,
+        "adjusted_r2": 0.3194596545118207,
+        "sse": 43.66476898171448,
+        "coefficients": [
+          {
+            "term": "(Intercept)",
+            "beta_log": -3.8251351476144935,
+            "se_log": 0.18423841841212998,
+            "ci95_low_log": -4.18748523854795,
+            "ci95_high_log": -3.4627850566810374,
+            "multiplicative": 0.02181548702077532,
+            "multiplicative_ci95_low": 0.015184422099302333,
+            "multiplicative_ci95_high": 0.03134235012970844,
+            "t": -20.761875729186418,
+            "p": 4.960659352592482e-63
+          },
+          {
+            "term": "wfps",
+            "beta_log": -0.011433869210324424,
+            "se_log": 0.00215108422303461,
+            "ci95_low_log": -0.015664504549792777,
+            "ci95_high_log": -0.007203233870856071,
+            "multiplicative": 0.9886312490513771,
+            "multiplicative_ci95_low": 0.984457545685089,
+            "multiplicative_ci95_high": 0.9928226472383977,
+            "t": -5.315398201468032,
+            "p": 1.8968588279050463e-7
+          },
+          {
+            "term": "soil_temp",
+            "beta_log": 0.02969691571721353,
+            "se_log": 0.005051066079505613,
+            "ci95_low_log": 0.0197627539446912,
+            "ci95_high_log": 0.03963107748973586,
+            "multiplicative": 1.0301422667041875,
+            "multiplicative_ci95_low": 1.0199593299923118,
+            "multiplicative_ci95_high": 1.0404268664893142,
+            "t": 5.87933621334057,
+            "p": 9.592849566586445e-9
+          },
+          {
+            "term": "nitrate",
+            "beta_log": -0.005787344430608826,
+            "se_log": 0.013558576303968145,
+            "ci95_low_log": -0.03245361414250514,
+            "ci95_high_log": 0.02087892528128749,
+            "multiplicative": 0.9942293699875941,
+            "multiplicative_ci95_low": 0.9680673534241535,
+            "multiplicative_ci95_high": 1.0210984149496733,
+            "t": -0.4268401269324319,
+            "p": 0.6697574676626578
+          },
+          {
+            "term": "ammonium",
+            "beta_log": 0.01167336844436915,
+            "se_log": 0.0033975953399514925,
+            "ci95_low_log": 0.004991162903326277,
+            "ci95_high_log": 0.018355573985412023,
+            "multiplicative": 1.0117417681021488,
+            "multiplicative_ci95_low": 1.0050036395058386,
+            "multiplicative_ci95_high": 1.0185250730293651,
+            "t": 3.435773621156371,
+            "p": 0.0006616851062776396
+          }
+        ]
+      },
+      {
+        "scope": "grass",
+        "n": 140,
+        "df": 135,
+        "r2": 0.2673440151434534,
+        "adjusted_r2": 0.2456356896662224,
+        "sse": 183.51376987305403,
+        "coefficients": [
+          {
+            "term": "(Intercept)",
+            "beta_log": -6.249649924442749,
+            "se_log": 0.9789992477350524,
+            "ci95_low_log": -8.185809172759498,
+            "ci95_high_log": -4.313490676126,
+            "multiplicative": 0.001931130059340374,
+            "multiplicative_ci95_low": 0.0002785789174248711,
+            "multiplicative_ci95_high": 0.013386739170934156,
+            "t": -6.383712693244171,
+            "p": 2.571590555436309e-9
+          },
+          {
+            "term": "wfps",
+            "beta_log": 0.03551367077249955,
+            "se_log": 0.00996418212175119,
+            "ci95_low_log": 0.01580758477542221,
+            "ci95_high_log": 0.05521975676957688,
+            "multiplicative": 1.036151813026953,
+            "multiplicative_ci95_low": 1.0159331855860665,
+            "multiplicative_ci95_high": 1.0567728221415489,
+            "t": 3.5641330455989375,
+            "p": 0.0005053352030961754
+          },
+          {
+            "term": "soil_temp",
+            "beta_log": 0.012522093418864413,
+            "se_log": 0.027025200016804314,
+            "ci95_low_log": -0.04092543585268658,
+            "ci95_high_log": 0.0659696226904154,
+            "multiplicative": 1.0126008231076287,
+            "multiplicative_ci95_low": 0.9599007014567411,
+            "multiplicative_ci95_high": 1.0681942678051641,
+            "t": 0.46334877858732426,
+            "p": 0.6438605216888094
+          },
+          {
+            "term": "nitrate",
+            "beta_log": 0.0683867972308455,
+            "se_log": 0.010090525093847589,
+            "ci95_low_log": 0.04843084371400223,
+            "ci95_high_log": 0.08834275074768877,
+            "multiplicative": 1.0707794028962112,
+            "multiplicative_ci95_low": 1.0496227812970553,
+            "multiplicative_ci95_high": 1.0923624659231501,
+            "t": 6.777327898678177,
+            "p": 3.467457010534062e-10
+          },
+          {
+            "term": "ammonium",
+            "beta_log": -0.010632722543378114,
+            "se_log": 0.029881080123567397,
+            "ci95_low_log": -0.0697283038370177,
+            "ci95_high_log": 0.04846285875026146,
+            "multiplicative": 0.9894236050356913,
+            "multiplicative_ci95_low": 0.9326471821464208,
+            "multiplicative_ci95_high": 1.049656385546375,
+            "t": -0.3558346117144547,
+            "p": 0.7225198574044107
+          }
+        ]
+      }
+    ],
+    "predictors": [
+      "wfps",
+      "soil_temp",
+      "nitrate",
+      "ammonium"
+    ]
+  },
+  "limitations": [
+    "公开 CSV 的绝对通量尺度/README 单位与论文图 2、图 3 不完全一致；主比较采用不受尺度影响的作物份额、相对负荷和配对变化。",
+    "原始表不含负 CH₄ 通量，不能从本数据重建论文报告的地表净 CH₄ 吸收。",
+    "三作物与牧草的轮作、处理重复和时间自相关需要混合效应模型；本项目固定效应 OLS 只复核方向和显著性模式。",
+    "论文使用作物生物量/产量计算产量尺度排放；公开的核心通量表不含产量，因此未计算 EF 或产量尺度排放。",
+    "温室气体通量是环境条件、轮作历史、施肥类型与采样设计的综合结果，不应把单变量相关直接解释为干预因果效应。",
+    "生物炭配对检验按 4 个重复区组进行；样本量小，置信区间比 p 值更应作为不确定性依据。"
+  ],
+  "paper_alignment": [
+    {
+      "status": "一致",
+      "text": "玉米贡献了绝大多数 N₂O 相对负荷，作物阶段差异清晰。"
+    },
+    {
+      "status": "一致",
+      "text": "各液体有机肥处理的相对负荷与矿质肥/未施肥对照接近，论文亦未发现跨作物一致的有机肥升高。"
+    },
+    {
+      "status": "一致",
+      "text": "SLA+ 与 SLA 的 N₂O 差异较小且多重校正后不显著，支持“低剂量生物炭未降低 N₂O”。"
+    },
+    {
+      "status": "一致",
+      "text": "SLA+ 在玉米早期出现远高于其他处理的短时 CH₄ 峰值。"
+    },
+    {
+      "status": "部分",
+      "text": "土壤温度、NO₃⁻、NH₄⁺ 与 WFPS 总体呈正关联；固定效应模型不等于论文的混合效应模型。"
+    }
+  ],
+  "findings": {
+    "headline": "玉米阶段贡献了 67.8% 的 N₂O 相对负荷；液体有机肥没有形成一致的“高排放”格局。",
+    "bullets": [
+      "玉米占 67.8%、牧草占 23.4%；24 个地块的作物阶段差异 Friedman Q=72.00，p=<0.0001。",
+      "33 个月相对负荷指数：NON 100、MIN 119、SLU 121、SLA 130、SLA+ 137、LID 102；方向与论文 Table 3 的 CO₂-eq 相对格局接近。",
+      "SLA+ 相对 SLA 的 N₂O 变化为 +6.0%，95% CI -76.4–91.9 个指数点，Holm p=1.0000；未见生物炭减排证据。",
+      "玉米前 30 天 SLA+ 的平均 CH₄ 通量为 0.0177（最大 0.540），SLA 为 0.0001；处理间检验 p=0.0043。",
+      "总体固定效应模型 n=1584，R²=0.469；正向显著预测变量为 WFPS、土壤温度、NO₃⁻、NH₄⁺。"
+    ]
+  }
+}
